@@ -7,7 +7,7 @@ information, not legal advice.
 
 ## SEGD official identity and rights
 
-SEGD — Super Easy Game Development — is the official project name.
+SEGD — Software Engine for General Development — is the official project name.
 The MIT License grants rights to the code and documentation covered by it.
 It does not transfer ownership of the SEGD project name or the SEGD logo.
 Using SEGD's logo or presenting a derivative work as the official SEGD project

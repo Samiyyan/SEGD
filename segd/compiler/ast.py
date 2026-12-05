@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 from typing import Any
+from .expressions import Expr
 
 
 @dataclass
@@ -170,6 +171,12 @@ class While(Statement):
 
 
 @dataclass
+class WhileExpression(Statement):
+    condition: Expr
+    body: list[Statement] = field(default_factory=list)
+
+
+@dataclass
 class If(Statement):
     condition: list[str]
     body: list[Statement] = field(default_factory=list)
@@ -181,6 +188,80 @@ class Event(Statement):
     name: str
     args: list[str]
     body: list[Statement] = field(default_factory=list)
+
+
+@dataclass
+class VariableDeclaration(Statement):
+    name: str
+    declared_type: str | None
+    value: Expr
+    mutable: bool
+    exported: bool = False
+
+
+@dataclass
+class Assignment(Statement):
+    name: str
+    value: Expr
+
+
+@dataclass
+class FunctionDeclaration(Statement):
+    name: str
+    parameters: list[tuple[str, str | None]]
+    return_type: str | None
+    body: list[Statement] = field(default_factory=list)
+    asynchronous: bool = False
+    exported: bool = False
+
+
+@dataclass
+class ClassDeclaration(Statement):
+    name: str
+    body: list[Statement] = field(default_factory=list)
+    exported: bool = False
+
+
+@dataclass
+class ReturnStatement(Statement):
+    value: Expr | None
+
+
+@dataclass
+class ExpressionStatement(Statement):
+    value: Expr
+
+
+@dataclass
+class IfExpression(Statement):
+    condition: Expr
+    body: list[Statement] = field(default_factory=list)
+    else_body: list[Statement] = field(default_factory=list)
+
+
+@dataclass
+class ForLoop(Statement):
+    name: str
+    iterable: Expr
+    body: list[Statement] = field(default_factory=list)
+
+
+@dataclass
+class TryCatch(Statement):
+    error_name: str
+    body: list[Statement] = field(default_factory=list)
+    catch_body: list[Statement] = field(default_factory=list)
+
+
+@dataclass
+class ThrowStatement(Statement):
+    value: Expr
+
+
+@dataclass
+class ImportStatement(Statement):
+    names: list[str]
+    path: str
 
 
 @dataclass

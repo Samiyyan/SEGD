@@ -32,7 +32,7 @@
     },
     "keywords": {
       "name": "keyword.control.segd",
-      "match": "(?i)\\b(game|set|make|delete|move|jump|hide|show|display|say|play|stop|volume|pause|resume|restart|end|wait|repeat|times|forever|while|if|else|on|every|add|subtract|random|health)\\b"
+      "match": "(?i)\\b(game|set|make|delete|move|jump|hide|show|display|say|play|stop|volume|pause|resume|restart|end|wait|repeat|times|forever|while|if|else|on|every|add|subtract|random|health|let|const|function|class|return|export|from|import|use|async|await|throw|catch|try|for|in|print|new)\\b"
     },
     "objects": {
       "name": "entity.name.type.segd",
@@ -60,7 +60,7 @@
     },
     "booleans": {
       "name": "constant.language.boolean.segd",
-      "match": "(?i)\\b(true|false)\\b"
+      "match": "(?i)\\b(true|false|null|none|this)\\b"
     }
   }
 }

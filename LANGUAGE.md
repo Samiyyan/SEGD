@@ -1,130 +1,184 @@
 # SEGD Language Specification
 
 Copyright (c) 2026 Samiyyan Alam Mridha.
-SEGD — Super Easy Game Development — is released under the [MIT License](LICENSE).
-The MIT License does not grant trademark or brand rights in the SEGD name or logo.
 
-SEGD (Super Easy Game Development) is a line-oriented language for 2D HTML5 games. It is implemented as a real lexer, parser, semantic analyzer, code generator, and browser runtime.
+**SEGD** means **Software Engine for General Development**. Its slogan is **One
+Language. Everything.** SEGD keeps the `.segd` extension and aims to be a
+readable language for building software across platforms.
 
-## Design goals
+The current compiler translates a supported SEGD subset to JavaScript ES
+modules. This is a working foundation, not a claim that all planned targets or
+libraries already exist.
 
-- Natural English commands
-- One operation per line
-- Indentation for blocks instead of brackets
-- No semicolons or required punctuation
-- Familiar, consistent words: `make`, `set`, `move`, `if`, `on`, `play`
-- Beginner-readable compiler errors
+## Design
 
-## Project settings
+- One instruction per line; no semicolons are needed.
+- Indentation marks the contents of functions and control-flow blocks.
+- English-like words make common operations easy to scan.
+- `let`, `const`, arithmetic symbols, and familiar function calls make
+  expressions precise without replacing the language's readable style.
+- The compiler reports source file and line for syntax and supported type errors.
+
+## Variables and values
+
+Values currently include numbers, text, booleans, `null`, and lists.
+Types are inferred where possible; optional annotations are `number`, `text`,
+`boolean`, and `list`.
 
 ```segd
-game title "My Game"
-game width 960
-game height 540
-game fps 60
-game background "#1b1f2a"
+let score: number = 0
+const player_name: text = "Ari"
+let is_ready: boolean = true
+let colors: list = ["blue", "green", "gold"]
+set score = score + 10
+print(player_name)
 ```
 
-## Variables
+The built-in `std` library currently provides `print`, `text`, `number`,
+`length`, `abs`, `floor`, `ceil`, `round`, `min`, `max`, `clamp`, `random`,
+and asynchronous `wait(milliseconds)`.
 
 ```segd
-set score to 0
-set speed to 5
-set alive to true
-set name to "Explorer"
-add 10
-subtract 2
+print(std.clamp(score, 0, 100))
+await std.wait(250)
 ```
 
-## Objects
+`let` declares a variable that can be reassigned. `const` declares a binding
+that cannot be reassigned. The compiler checks simple incompatible literal
+annotations; full static type inference is not implemented.
+
+## Expressions and conditions
+
+Numbers, quoted text, booleans, `null`, lists, parentheses, property access,
+function calls, and these operators are supported:
 
 ```segd
-make player hero at 100 100 size 40 40 color "#58a6ff"
-make enemy monster at 700 300 size 50 50 image "monster.png"
-make item coin at 500 200 size 25 25 color "#ffd700"
+let total = (price * count) + tax
+if total >= 100
+  print("Large order")
+else
+  print("Small order")
 ```
 
-Object kinds include `player`, `enemy`, `item`, or `object`.
+Operators include `+`, `-`, `*`, `/`, `%`, `**`, comparisons, `==`, `!=`,
+`and`/`&&`, and `or`/`||`.
 
-## Commands
-
-```segd
-move hero left 5
-jump hero force 500
-delete coin
-show hero
-hide hero
-set hero speed to 220
-set hero gravity to 900
-set hero x to 100
-set hero y to 200
-display "Hello!" at 20 40
-say "Ready" at 20 80
-play sound "jump.wav"
-play music "level.wav"
-stop music
-volume 0.5
-pause
-resume
-restart
-end game
-```
-
-## Events
+## Functions and loops
 
 ```segd
-on start
-  set score to 0
+function add(left: number, right: number) -> number
+  return left + right
 
-on update
-  if key left is down
-    move hero left 5
+let result = add(4, 5)
 
-on key space
-  jump hero force 500
-
-on collision hero coin
-  add 10
-  delete coin
-
-every 1 seconds
-  set timer to true
-```
-
-The `on mouse down`, `on key ...`, `on start`, `on update`, and `on collision` forms are supported.
-
-## Conditions
-
-```segd
-if score > 10
-if score >= 100
-if score is equal to 50
-if hero touches coin
-if key left is down
-if mouse is down
-```
-
-Comparison operators are `>`, `<`, `>=`, `<=`, `=`, `==`, `is`, and `is not`.
-
-## Repetition
-
-```segd
-repeat 10 times
-  add 1
+for color in colors
+  print(color)
 
 while score < 100
-  add 1
-
-forever
-  add 1
+  set score = score + 1
 ```
 
-Forever and repeat blocks execute in the browser runtime. Comments begin with `#`.
+Parameter and return annotations are accepted as documentation in the current
+release; only simple literal type mismatches are checked.
 
-## HTML5 export
+## Classes
 
-`segd build main.segd -o build` creates `index.html`, `runtime.js`, `game.js`, and an `assets` folder. The export uses Canvas and Web Audio; it does not require Python in the browser.
+```segd
+class Counter
+  let value: number = 0
 
-## Implementation status
+  function increase()
+    set this.value = this.value + 1
 
-The first release implements line-oriented parsing, semantic object checks, variables, Canvas objects, keyboard input, mouse input, collisions, text, image and sound hooks, game settings, timers/events, score, health, and HTML5 export. Some advanced animation, touch gestures, networking, and complex expression features remain planned.
+  function read() -> number
+    return this.value
+
+let counter = new Counter()
+counter.increase()
+print(counter.read())
+```
+
+Classes compile to JavaScript classes and currently support fields and methods.
+Inheritance, access modifiers, and static type checking of class members are
+planned, not implemented.
+
+## Modules
+
+```segd
+# math.segd
+export function add(left: number, right: number) -> number
+  return left + right
+```
+
+```segd
+# main.segd
+from "./math.segd" import add
+print(add(2, 3))
+```
+
+`segd compile main.segd` compiles the entry file and its relative `.segd`
+imports into `.mjs` modules. Imports must remain within the entry file's
+project folder. Cyclic dependencies are emitted as JavaScript modules, but
+have not received extensive compatibility testing.
+
+## Errors and asynchronous functions
+
+```segd
+try
+  throw "Something went wrong"
+catch problem
+  print(problem)
+
+async function load_message()
+  let response = await fetch("https://example.com/message")
+  return await response.text()
+
+let message = await load_message()
+```
+
+`try`, `catch`, and `throw` compile to JavaScript exception handling.
+`async function` and `await` compile to JavaScript async operations. Running
+general programs requires Node.js 18 or later; browser and server APIs depend
+on the selected JavaScript environment.
+
+## Game development compatibility
+
+Existing game syntax remains available and compiles to the Canvas runtime:
+
+```segd
+game title "A Small Game"
+game width 800
+game height 600
+make player hero at 100 100 size 40 40 color "#58a6ff"
+
+on update
+  if key right is down
+    move hero right 5
+```
+
+Game programs continue to use `segd run file.segd` in a browser and
+`segd build file.segd` to export HTML5.
+
+## CLI workflow
+
+```console
+segd new my-project
+segd check my-project/main.segd
+segd compile my-project/main.segd -o build/main.mjs
+segd run my-project/main.segd
+```
+
+The general-purpose target is JavaScript ES modules. Dedicated native desktop,
+mobile, database, IDE, and other platform toolchains are future work.
+
+## Current implementation status
+
+**Implemented:** lexer/parser/AST, JavaScript code generation, variables,
+expressions, simple annotations, functions, classes, imports/exports, `if`,
+`for`, `while`, `try`/`catch`/`throw`, async functions, `await`, Node execution,
+the small built-in `std` library, and existing HTML5 game compilation/export.
+
+**Not yet implemented:** native type system, broader standard library, package
+manager, module versioning, HTTP server or database frameworks, frontend
+component framework, native desktop/mobile output, IDE development framework,
+and language server. Do not treat these as supported SEGD features.

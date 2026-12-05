@@ -2,9 +2,20 @@
 
 <img src="logo.png" alt="SEGD logo" width="180">
 
-**SUPER EASY GAME DEVELOPMENT**
+**Software Engine for General Development**
 
-SEGD is a beginner-friendly programming language for creating 2D HTML5 games. Write a `.segd` file, run it in a browser, and export one folder that can be hosted anywhere.
+**One Language. Everything.**
+
+SEGD is an easy-to-read programming language with the `.segd` extension. The
+current release has a general-purpose compiler that translates supported
+programs to JavaScript modules, plus the original Canvas game runtime and HTML5
+export workflow. Websites, backend frameworks, databases, native mobile and
+desktop targets are future directions—not features this release claims to
+provide.
+
+The current general-purpose foundation includes variables, expressions,
+functions, classes, modules, control flow, errors, async/await, and a small
+`std` library. Read [LANGUAGE.md](LANGUAGE.md) for precise support and limits.
 
 ## Quick start
 
@@ -12,21 +23,34 @@ SEGD is a beginner-friendly programming language for creating 2D HTML5 games. Wr
 
 ```bash
 python -m pip install -e .
-segd new my-game
-segd run my-game/main.segd
+segd new hello
+segd run hello/main.segd
 ```
 
-### PyPI install
+### Install from PyPI
 
-The PyPI release is not published yet. After it is released, install it with:
+The package name is `segd-lang`. Install it from PyPI once a release is
+published:
 
 ```bash
 python -m pip install segd-lang
 ```
 
-The installed command remains `segd`.
+The installed command is `segd`.
 
 ## Example
+
+General-purpose SEGD:
+
+```segd
+function greet(name: text) -> text
+  return "Hello, " + name
+
+const message = greet("world")
+print(message)
+```
+
+Existing game syntax remains supported with the game template:
 
 ```segd
 game title "My First Game"
@@ -49,15 +73,21 @@ on update
 ## Commands
 
 ```bash
-segd new my-game
-segd check my-game/main.segd
+segd new hello
+segd check hello/main.segd
+segd compile hello/main.segd -o build/main.mjs
+segd run hello/main.segd
+segd new my-game --template game
 segd run my-game/main.segd
 segd build my-game/main.segd -o build/my-game
 segd version
 segd help
 ```
 
-On Windows, use `py -m pip install -e .` and the same `segd` commands.
+General-purpose programs compile to JavaScript ES modules. `segd run` requires
+Node.js 18 or later for those programs. Game programs keep browser-run and HTML5
+export behavior. On Windows, use `py -m pip install -e .` for development or
+`py -m pip install segd-lang` after a PyPI release exists.
 
 ## Documentation
 
@@ -76,6 +106,8 @@ snippets, command completion suggestions, and hover examples.
 - [Shooting](examples/shooter/main.segd)
 - [Collecting](examples/collecting/main.segd)
 - [Pong](examples/pong/main.segd)
+- [General-purpose language example](examples/general/main.segd)
+- [Async/await example](examples/general/async.segd)
 
 ## Project layout
 
@@ -87,7 +119,8 @@ snippets, command completion suggestions, and hover examples.
 
 ## License and project rights
 
-SEGD is open-source software released under the standard [MIT License](LICENSE).
+SEGD (Software Engine for General Development) is open-source software released
+under the standard [MIT License](LICENSE).
 The copyright notice in that file identifies **Samiyyan Alam Mridha** as the copyright holder.
 Copyright ownership of individual contributions remains with their respective authors subject to the repository license.
 

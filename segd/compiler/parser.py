@@ -1,6 +1,8 @@
 from .lexer import Line, lex
 from .errors import SEGDCompileError
+from .expressions import parse_expression
 from . import ast
+import re
 
 
 def parse_value(text: str):
@@ -22,6 +24,10 @@ class Parser:
     def __init__(self, source: str, filename: str = "<memory>"):
         self.lines = lex(source)
         self.filename = filename
+        self.game_syntax = any(
+            line.text.startswith(("game ", "make ", "on ", "move "))
+            for line in self.lines
+        )
 
     def error(self, line: Line, message: str, suggestion: str = ""):
         raise SEGDCompileError(self.filename, line.number, message, suggestion)
@@ -45,6 +51,95 @@ class Parser:
     def parse_statement(self, line: Line, index: int):
         w = line.words
         first = w[0].lower() if w else ""
+        export = line.text.startswith("export ")
+        text = line.text[7:] if export else line.text
+
+        declaration = re.fullmatch(r"(let|const)\s+([A-Za-z_]\w*)(?:\s*:\s*([A-Za-z_]\w*))?\s*=\s*(.+)", text)
+        if declaration:
+            mutable, name, declared_type, expression = declaration.groups()
+            return ast.VariableDeclaration(
+                line.number, name, declared_type, self.expression(expression, line), mutable == "let", export
+            ), index + 1
+
+        assignment = re.fullmatch(r"set\s+([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)\s*=\s*(.+)", text)
+        if assignment:
+            return ast.Assignment(line.number, assignment.group(1), self.expression(assignment.group(2), line)), index + 1
+
+        function = re.fullmatch(
+            r"(?:(async)\s+)?function\s+([A-Za-z_]\w*)\s*\((.*)\)\s*(?:->\s*([A-Za-z_]\w*))?",
+            text,
+        )
+        if function:
+            asynchronous, name, parameter_text, return_type = function.groups()
+            parameters = []
+            if parameter_text.strip():
+                for parameter in parameter_text.split(","):
+                    parsed = re.fullmatch(r"\s*([A-Za-z_]\w*)(?:\s*:\s*([A-Za-z_]\w*))?\s*", parameter)
+                    if not parsed:
+                        self.error(line, f'Invalid parameter "{parameter.strip()}".', "Use name: type, for example count: number.")
+                    parameters.append(parsed.groups())
+            body, next_index = self.parse_child_block(index)
+            return ast.FunctionDeclaration(line.number, name, parameters, return_type, body, bool(asynchronous), export), next_index
+
+        class_match = re.fullmatch(r"class\s+([A-Za-z_]\w*)", text)
+        if class_match:
+            body, next_index = self.parse_child_block(index)
+            return ast.ClassDeclaration(line.number, class_match.group(1), body, export), next_index
+
+        import_match = re.fullmatch(r"from\s+(['\"].+?['\"])\s+import\s+(.+)", text)
+        if import_match:
+            path = import_match.group(1)[1:-1]
+            names = [name.strip() for name in import_match.group(2).split(",")]
+            if not all(re.fullmatch(r"[A-Za-z_]\w*", name) for name in names):
+                self.error(line, "Imported names must be simple names.", 'Example: from "./math.segd" import add')
+            return ast.ImportStatement(line.number, names, path), index + 1
+
+        use_match = re.fullmatch(r"use\s+(['\"].+?['\"])", text)
+        if use_match:
+            return ast.ImportStatement(line.number, [], use_match.group(1)[1:-1]), index + 1
+
+        if text == "return":
+            return ast.ReturnStatement(line.number, None), index + 1
+        if text.startswith("return "):
+            return ast.ReturnStatement(line.number, self.expression(text[7:], line)), index + 1
+        if text.startswith("throw "):
+            return ast.ThrowStatement(line.number, self.expression(text[6:], line)), index + 1
+
+        if text == "try":
+            body, next_index = self.parse_child_block(index)
+            if next_index >= len(self.lines) or self.lines[next_index].indent != line.indent:
+                self.error(line, 'A "try" block must be followed by "catch errorName".')
+            catch_line = self.lines[next_index]
+            caught = re.fullmatch(r"catch\s+([A-Za-z_]\w*)", catch_line.text)
+            if not caught:
+                self.error(catch_line, 'Expected "catch errorName" after the try block.')
+            catch_body, end_index = self.parse_child_block(next_index)
+            return ast.TryCatch(line.number, caught.group(1), body, catch_body), end_index
+
+        if text.startswith("print "):
+            value = self.expression(text[6:], line)
+            call = ast.Expr("call", None, (ast.Expr("member", "print", (ast.Expr("name", "std"),)), value))
+            return ast.ExpressionStatement(line.number, call), index + 1
+
+        for_match = re.fullmatch(r"for\s+([A-Za-z_]\w*)\s+in\s+(.+)", text)
+        if for_match:
+            body, next_index = self.parse_child_block(index)
+            return ast.ForLoop(line.number, for_match.group(1), self.expression(for_match.group(2), line), body), next_index
+
+        if first == "while" and not self.game_syntax and not any(marker in text for marker in ("key ", " touches ", "mouse is down", "wall ")):
+            body, next_index = self.parse_child_block(index)
+            return ast.WhileExpression(line.number, self.expression(text[6:], line), body), next_index
+
+        if first == "if" and not self.game_syntax and not any(marker in text for marker in ("key ", " touches ", "mouse is down", "wall ")):
+            body, next_index = self.parse_child_block(index)
+            condition = self.expression(text[3:], line)
+            else_body = []
+            if next_index < len(self.lines) and self.lines[next_index].indent == line.indent and self.lines[next_index].text == "else":
+                else_body, next_index = self.parse_child_block(next_index)
+            return ast.IfExpression(line.number, condition, body, else_body), next_index
+
+        if export and not (function or class_match or declaration):
+            self.error(line, '"export" can only be used with let, const, function, or class declarations.')
 
         if first == "game":
             if len(w) >= 3:
@@ -190,7 +285,16 @@ class Parser:
                 body, next_index = self.parse_child_block(index)
                 return ast.Event(line.number, "every", [w[1], w[2]], body), next_index
 
+        if any(character in text for character in "().["):
+            return ast.ExpressionStatement(line.number, self.expression(text, line)), index + 1
+
         self.error(line, f'I do not understand "{line.text}".', "Check the command spelling or read the language guide.")
+
+    def expression(self, source: str, line: Line):
+        return parse_expression(
+            source,
+            lambda message: self.error(line, message, "Check the expression and its operators."),
+        )
 
     def parse_child_block(self, index: int):
         parent = self.lines[index]

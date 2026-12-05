@@ -1,8 +1,8 @@
 {
   "name": "segd-language",
-  "displayName": "SEGD - Super Easy Game Development",
+  "displayName": "SEGD - Software Engine for General Development",
   "description": "Syntax highlighting, icons, snippets, completions, and hover help for .segd games.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "SamiyyanAlamMridha",
   "license": "MIT",
   "repository": {
@@ -26,7 +26,7 @@
         "id": "segd",
         "aliases": [
           "SEGD",
-          "Super Easy Game Development"
+          "Software Engine for General Development"
         ],
         "extensions": [
           ".segd"

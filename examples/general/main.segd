@@ -1,0 +1,29 @@
+from "./math.segd" import add
+
+class Counter
+  let value: number = 0
+
+  function increase()
+    set this.value = this.value + 1
+
+  function read() -> number
+    return this.value
+
+function greet(name: text) -> text
+  return "Hello, " + name
+
+const counter = new Counter()
+counter.increase()
+
+let total = add(counter.read(), 4)
+print(greet("world"))
+print(total)
+print(std.clamp(total, 0, 10))
+
+for step in [1, 2, 3]
+  print(step)
+
+try
+  throw "This is an example error"
+catch problem
+  print(problem)

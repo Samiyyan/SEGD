@@ -1,0 +1,6 @@
+async function get_status() -> text
+  let response = await fetch("https://example.com")
+  return response.status
+
+let status = await get_status()
+print(status)

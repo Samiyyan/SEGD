@@ -41,6 +41,7 @@
         color: options.color || "#58a6ff", image: options.image || null,
         visible: true, vx: 0, vy: 0, speed: 180, gravity: 0, health: 100,
       };
+      window.runtime = runtime;
       this.objects.set(name, object);
       if (!this.byKind.has(object.kind)) this.byKind.set(object.kind, []);
       this.byKind.get(object.kind).push(object);

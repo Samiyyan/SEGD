@@ -22,5 +22,5 @@ Alternatively, install `vsce` and package the extension:
 cd vscode-segd
 npm install --global @vscode/vsce
 vsce package
-code --install-extension segd-language-0.1.0.vsix
+code --install-extension segd-language-0.2.0.vsix
 ```

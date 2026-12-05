@@ -54,5 +54,43 @@
     "prefix": ["every", "timer"],
     "body": ["every ${1:1} seconds", "  ${0}"],
     "description": "Repeat commands on a timer."
+  },
+  "Function": {
+    "prefix": ["function", "fn"],
+    "body": [
+      "function ${1:greet}(${2:name}: ${3:text}) -> ${4:text}",
+      "  return ${0:\"Hello, \" + name}"
+    ],
+    "description": "Declare a SEGD function."
+  },
+  "Typed variable": {
+    "prefix": ["let", "variable"],
+    "body": "let ${1:score}: ${2:number} = ${3:0}",
+    "description": "Declare a typed, mutable variable."
+  },
+  "Class": {
+    "prefix": ["class"],
+    "body": [
+      "class ${1:Player}",
+      "  let ${2:name}: text = \"${3:Player}\"",
+      "",
+      "  function ${4:greet}()",
+      "    return this.${2:name}"
+    ],
+    "description": "Declare a class with a field and method."
+  },
+  "Try and catch": {
+    "prefix": ["try", "try catch"],
+    "body": ["try", "  ${1:do_work()}", "catch ${2:problem}", "  print(${2:problem})"],
+    "description": "Handle an error."
+  },
+  "Async function": {
+    "prefix": ["async function"],
+    "body": [
+      "async function ${1:load_data}(${2:url}: text)",
+      "  let response = await fetch(${2:url})",
+      "  return response"
+    ],
+    "description": "Declare an async function using await."
   }
 }

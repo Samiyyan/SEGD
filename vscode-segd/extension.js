@@ -24,7 +24,17 @@ const commands = [
   ["resume", "Resume the game.", "resume"],
   ["restart", "Restart the game.", "restart"],
   ["add", "Increase score.", "add 10"],
-  ["subtract", "Decrease score.", "subtract 2"]
+  ["subtract", "Decrease score.", "subtract 2"],
+  ["function", "Declare a function.", "function greet(name: text) -> text"],
+  ["class", "Declare a class.", "class Player"],
+  ["let", "Declare a mutable variable.", "let score: number = 0"],
+  ["const", "Declare a constant.", 'const title: text = "Hello"'],
+  ["for", "Loop through a list.", "for item in items"],
+  ["try", "Handle an error with catch.", "try"],
+  ["async", "Declare asynchronous work.", "async function load_data()"],
+  ["await", "Wait for an async result.", "await fetch(url)"],
+  ["import", "Import names from another SEGD module.", 'from "./math.segd" import add'],
+  ["print", "Write a value to the terminal.", 'print("Hello")']
 ];
 
 const eventDetails = [
