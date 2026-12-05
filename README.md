@@ -16,13 +16,15 @@ segd new my-game
 segd run my-game/main.segd
 ```
 
-### Future PyPI install
+### PyPI install
+
+The PyPI release is not published yet. After it is released, install it with:
 
 ```bash
-python -m pip install segd
+python -m pip install segd-lang
 ```
 
-PyPI publication is prepared but not performed by this repository.
+The installed command remains `segd`.
 
 ## Example
 

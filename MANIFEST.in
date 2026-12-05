@@ -1,0 +1,5 @@
+include LICENSE
+include README.md
+include LANGUAGE.md
+include LICENSE_GUIDE.md
+include THIRD_PARTY_NOTICES.md
