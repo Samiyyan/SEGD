@@ -1,0 +1,25 @@
+name: License or copyright report
+description: Report suspected SEGD license, copyright, or bundled asset misuse
+title: "[License]: "
+labels:
+  - license
+body:
+  - type: textarea
+    id: location
+    attributes:
+      label: Public location
+      description: Link to the repository, package, page, or asset involved.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Explain the suspected issue and identify relevant SEGD files or notices.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting evidence
+      description: Links or archives that support the report. Do not include passwords or private data.

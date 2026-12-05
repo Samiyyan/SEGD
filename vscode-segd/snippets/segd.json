@@ -1,0 +1,58 @@
+{
+  "Game settings": {
+    "prefix": ["game", "game settings"],
+    "body": [
+      "game title \"${1:My Game}\"",
+      "game width ${2:960}",
+      "game height ${3:540}",
+      "game fps ${4:60}",
+      "game background \"${5:#1b1f2a}\"",
+      "$0"
+    ],
+    "description": "Configure an SEGD game."
+  },
+  "Create object": {
+    "prefix": ["make", "make player"],
+    "body": "make ${1|player,enemy,item,object|} ${2:hero} at ${3:100} ${4:100} size ${5:40} ${6:40} color \"${7:#58a6ff}\"",
+    "description": "Create a game object."
+  },
+  "Start event": {
+    "prefix": ["on start"],
+    "body": ["on start", "  ${0}"],
+    "description": "Run commands when the game starts."
+  },
+  "Update event": {
+    "prefix": ["on update"],
+    "body": ["on update", "  ${0}"],
+    "description": "Run commands every frame."
+  },
+  "Key condition": {
+    "prefix": ["key", "if key"],
+    "body": ["if key ${1|left,right,up,down,space,w,a,s,d|} is down", "  ${0}"],
+    "description": "Respond while a key is held."
+  },
+  "Collision event": {
+    "prefix": ["collision", "on collision"],
+    "body": ["on collision ${1:hero} ${2:coin}", "  ${0}"],
+    "description": "Respond when two objects touch."
+  },
+  "Platformer movement": {
+    "prefix": ["platformer", "movement"],
+    "body": [
+      "on update",
+      "  if key left is down",
+      "    move ${1:hero} left ${2:5}",
+      "  if key right is down",
+      "    move ${1:hero} right ${2:5}",
+      "  if key space is down",
+      "    jump ${1:hero} force ${3:500}",
+      "$0"
+    ],
+    "description": "Add basic platform movement."
+  },
+  "Timer": {
+    "prefix": ["every", "timer"],
+    "body": ["every ${1:1} seconds", "  ${0}"],
+    "description": "Repeat commands on a timer."
+  }
+}

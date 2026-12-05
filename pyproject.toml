@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "segd"
+version = "0.1.0"
+description = "Super Easy Game Development - a beginner-friendly language for HTML5 games"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Samiyyan Alam Mridha"}]
+
+[project.scripts]
+segd = "segd.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=9"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["segd*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,10 @@
+{
+  "iconDefinitions": {
+    "_segd_file": {
+      "iconPath": "./segd-file.svg"
+    }
+  },
+  "fileExtensions": {
+    "segd": "_segd_file"
+  }
+}

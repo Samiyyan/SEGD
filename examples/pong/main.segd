@@ -1,0 +1,15 @@
+game title "SEGD Pong"
+game width 960
+game height 540
+game fps 60
+game background "#111111"
+
+set score to 0
+make player paddle at 40 220 size 20 100 color "#58a6ff"
+make enemy ball at 480 270 size 20 20 color "#ffffff"
+
+on update
+  if key w is down
+    move paddle up 6
+  if key s is down
+    move paddle down 6

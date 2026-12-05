@@ -1,0 +1,62 @@
+{
+  "name": "segd-language",
+  "displayName": "SEGD - Super Easy Game Development",
+  "description": "Syntax highlighting, icons, snippets, completions, and hover help for .segd games.",
+  "version": "0.1.0",
+  "publisher": "SamiyyanAlamMridha",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Samiyyan/SEGD.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "activationEvents": [
+    "onLanguage:segd"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "segd",
+        "aliases": [
+          "SEGD",
+          "Super Easy Game Development"
+        ],
+        "extensions": [
+          ".segd"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/segd-file.svg",
+          "dark": "./icons/segd-file.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "segd",
+        "scopeName": "source.segd",
+        "path": "./syntaxes/segd.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "segd",
+        "path": "./snippets/segd.json"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "segd-icons",
+        "label": "SEGD File Icons",
+        "path": "./icons/segd-icon-theme.json"
+      }
+    ]
+  }
+}

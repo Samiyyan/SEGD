@@ -1,0 +1,25 @@
+game title "SEGD Platformer"
+game width 960
+game height 540
+game fps 60
+game background "#87ceeb"
+
+set score to 0
+make player hero at 100 350 size 40 40 color "#ff8844"
+make item coin at 700 400 size 25 25 color "#ffd700"
+
+on start
+  set hero gravity to 900
+  set hero speed to 220
+
+on update
+  if key left is down
+    move hero left 5
+  if key right is down
+    move hero right 5
+  if key space is down
+    jump hero force 460
+
+on collision hero coin
+  add 1
+  delete coin

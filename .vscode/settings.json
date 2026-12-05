@@ -1,0 +1,6 @@
+{
+  "files.associations": {
+    "*.segd": "segd"
+  },
+  "workbench.iconTheme": "segd-icons"
+}

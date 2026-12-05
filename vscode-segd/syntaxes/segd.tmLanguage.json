@@ -1,0 +1,66 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "SEGD",
+  "scopeName": "source.segd",
+  "patterns": [
+    {"include": "#comment"},
+    {"include": "#strings"},
+    {"include": "#numbers"},
+    {"include": "#keywords"},
+    {"include": "#objects"},
+    {"include": "#directions"},
+    {"include": "#events"},
+    {"include": "#properties"},
+    {"include": "#operators"},
+    {"include": "#colors"},
+    {"include": "#booleans"}
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.number-sign.segd",
+      "match": "#.*$"
+    },
+    "strings": {
+      "name": "string.quoted.double.segd",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [{"name": "constant.character.escape.segd", "match": "\\\\."}]
+    },
+    "numbers": {
+      "name": "constant.numeric.segd",
+      "match": "(?<![A-Za-z])[-+]?(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?![A-Za-z])"
+    },
+    "keywords": {
+      "name": "keyword.control.segd",
+      "match": "(?i)\\b(game|set|make|delete|move|jump|hide|show|display|say|play|stop|volume|pause|resume|restart|end|wait|repeat|times|forever|while|if|else|on|every|add|subtract|random|health)\\b"
+    },
+    "objects": {
+      "name": "entity.name.type.segd",
+      "match": "(?i)\\b(player|enemy|item|object|monster|hero|coin)\\b"
+    },
+    "directions": {
+      "name": "constant.language.direction.segd",
+      "match": "(?i)\\b(left|right|up|down)\\b"
+    },
+    "events": {
+      "name": "support.function.event.segd",
+      "match": "(?i)\\b(start|update|key|mouse|collision|touch|timer)\\b"
+    },
+    "properties": {
+      "name": "variable.other.property.segd",
+      "match": "(?i)\\b(title|width|height|fps|background|x|y|size|color|image|speed|gravity|health|position|visible|score)\\b"
+    },
+    "operators": {
+      "name": "keyword.operator.segd",
+      "match": "(?:>=|<=|==|!=|>|<|=|\\+|-|\\*|/|%)|(?i)\\b(is|equal|to|not|and|or|touches)\\b"
+    },
+    "colors": {
+      "name": "constant.other.color.segd",
+      "match": "#[0-9A-Fa-f]{3,8}\\b"
+    },
+    "booleans": {
+      "name": "constant.language.boolean.segd",
+      "match": "(?i)\\b(true|false)\\b"
+    }
+  }
+}

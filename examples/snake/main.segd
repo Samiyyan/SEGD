@@ -1,0 +1,27 @@
+game title "SEGD Snake"
+game width 960
+game height 540
+game fps 30
+game background "#102419"
+
+set score to 0
+make player snake at 480 270 size 30 30 color "#55dd55"
+make item apple at 120 120 size 30 30 color "#dd5555"
+
+on start
+  say "Score" at 20 35
+
+on update
+  if key left is down
+    move snake left 4
+  if key right is down
+    move snake right 4
+  if key up is down
+    move snake up 4
+  if key down is down
+    move snake down 4
+
+on collision snake apple
+  add 1
+  set apple x to 760
+  set apple y to 420

@@ -1,0 +1,23 @@
+game title "SEGD Collecting Game"
+game width 960
+game height 540
+game fps 60
+game background "#241b38"
+
+set score to 0
+make player explorer at 100 250 size 42 42 color "#58a6ff"
+make item gem at 700 260 size 25 25 color "#62d6a2"
+
+on update
+  if key left is down
+    move explorer left 5
+  if key right is down
+    move explorer right 5
+  if key up is down
+    move explorer up 5
+  if key down is down
+    move explorer down 5
+
+on collision explorer gem
+  add 5
+  delete gem

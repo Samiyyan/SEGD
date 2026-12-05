@@ -1,0 +1,22 @@
+game title "SEGD Shooting Game"
+game width 960
+game height 540
+game fps 60
+game background "#171b24"
+
+set score to 0
+make player ship at 100 250 size 50 50 color "#58a6ff"
+make enemy target at 820 250 size 40 40 color "#ff5555"
+
+on start
+  say "Space shoots" at 20 40
+
+on update
+  if key up is down
+    move ship up 5
+  if key down is down
+    move ship down 5
+
+on collision ship target
+  add 10
+  set target x to 820
